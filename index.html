@@ -3442,6 +3442,8 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,ht
   html body main .hero .lfx-moved-actions a#ringDesignerLink::before{transition:none!important;transform:none!important}
 }
 </style>
+<style id="lfx-home-order-fix">.hero .lfx-moved-actions{order:1!important}.hero .testimonials{order:2!important}</style>
+<script>(function(){var actions=document.querySelector(".hero .lfx-moved-actions"),testimonials=document.querySelector(".hero .testimonials");if(actions&&testimonials)actions.after(testimonials)})();</script>
 </body>
 </html>
 
