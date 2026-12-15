@@ -2263,6 +2263,10 @@ html:not(.lfx-keyboard-tab) body a.site-skip-link {
 }
 </style>
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const link = document.querySelector("a.site-skip-link");
+  if (link) link.href = location.pathname + location.search + "#main";
+});
 document.addEventListener("keydown", function (event) {
   if (event.key === "Tab") document.documentElement.classList.add("lfx-keyboard-tab");
 }, true);
@@ -2273,7 +2277,7 @@ document.addEventListener("pointerdown", function () {
 </head>
 
 <body>
-  <a class="site-skip-link" href="#main">Skip to content</a>
+  <a class="site-skip-link" href="/ladfox-preview/#main">Skip to content</a>
   
 
   <header class="topbar">
