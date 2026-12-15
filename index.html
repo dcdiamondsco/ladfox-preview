@@ -2568,7 +2568,7 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
 </script>
           <div class="hp-actions">
             <a class="btn btn-primary" href="/account?start=design">Design yours</a>
-            <a class="btn btn-soft hp-view-rings" href="https://dcdiamondsco.github.io/ladfox-preview/ring-gallery.html">View Rings</a>
+            <a class="btn btn-soft hp-view-rings" data-lfx-exact-link href="https://dcdiamondsco.github.io/ladfox-preview/ring-gallery.html">View Rings</a>
           </div>
         </section>
 
@@ -2834,7 +2834,7 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
       }
 
       if ([...currentParams.keys()].length) {
-        document.querySelectorAll('a[href]').forEach((anchor) => {
+        document.querySelectorAll('a[href]:not([data-lfx-exact-link])').forEach((anchor) => {
           const href = anchor.getAttribute("href");
           if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("https://wa.me/")) {
             return;
