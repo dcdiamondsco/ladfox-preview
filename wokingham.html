@@ -36,7 +36,7 @@
   <link rel="preload" as="image" href="/Images/wokingham-town.webp" media="(min-width:801px)" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="scroll-reveal.css" />
 
   <style>
@@ -785,7 +785,53 @@ html,body{background:#0c0c0c!important}
 @media(max-width:520px){.wk-steps{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/wa-logo.css">
-<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script></head>
+<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script><style id="lfx-wokingham-home-type">
+html body main.wk {
+  --lfx-wk-display:23px;
+  --lfx-wk-space:clamp(64px,7.4vw,104px);
+  font-family:"Manrope",system-ui,sans-serif;
+}
+@media(min-width:721px) {
+  html body main.wk { --lfx-wk-display:clamp(34px,3.6vw,50px); }
+}
+html body main.wk .wk-hero h1,
+html body main.wk :is(.wk-sec,.wk-final) > h2 {
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:var(--lfx-wk-display)!important; font-weight:500!important;
+  font-style:italic!important; letter-spacing:.01em!important; line-height:1.2!important;
+  color:#fff!important; white-space:normal!important; text-wrap:balance;
+}
+html body main.wk .wk-hero { text-align:center; }
+html body main.wk .wk-hero h1 > span { display:inline; white-space:normal; }
+html body main.wk .wk-sub {
+  font:700 clamp(.75rem,1.48vw,1.125rem)/1.4 "Manrope",system-ui,sans-serif!important;
+  letter-spacing:.045em; color:#fff; text-wrap:balance;
+}
+html body main.wk .wk-sub > span { display:inline; white-space:normal; }
+html body main.wk .wk-lead {
+  font:400 .96rem/1.65 "Manrope",system-ui,sans-serif!important;
+  margin-inline:auto; color:rgba(255,255,255,.81);
+}
+html body main.wk .wk-herquote {
+  font-family:"Manrope",system-ui,sans-serif!important;
+  text-align:center!important; margin-inline:auto!important;
+}
+html body main.wk :is(.wk-card,.wk-faq,.wk-final) :is(p,li,summary) {
+  font-family:"Manrope",system-ui,sans-serif!important;
+  font-size:.96rem; line-height:1.65;
+}
+html body main.wk :is(.wk-card,.wk-pb) :is(h3,h4) {
+  font:700 1rem/1.5 "Manrope",system-ui,sans-serif!important; color:#fff;
+}
+html body main.wk :is(.wk-sec,.wk-final) { margin-top:var(--lfx-wk-space)!important; }
+html body main.wk .wk-btn {
+  font:700 .86rem/1.25 "Manrope",system-ui,sans-serif!important;
+  min-height:44px; box-sizing:border-box; padding:10px 18px!important;
+  border-radius:999px; box-shadow:none;
+}
+html body main.wk .wk-hero .wk-cta { margin-top:24px!important; justify-content:center; align-items:center; }
+html body main.wk .wk-btn:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+</style></head>
 <body>
   <a class="site-skip-link" href="https://dcdiamondsco.github.io/ladfox-preview/wokingham.html#main-content">Skip to content</a>
   <header class="shell">
