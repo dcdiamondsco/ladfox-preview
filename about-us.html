@@ -502,8 +502,34 @@
 <link rel="stylesheet" href="/assets/lfx-polish.css" />
   <link rel="stylesheet" href="/scroll-reveal.css" />
 <link rel="stylesheet" href="/wa-logo.css">
-<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script></head>
-<body>
+<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script><style>
+  html, body.lfx-about-editorial, body.lfx-about-editorial :is(.site-header,header,.site-footer), body.lfx-about-editorial #main-content {
+    background: #000 !important;
+  }
+  body.lfx-about-editorial #main-content :is(.hero,.section,.cta-wrap,.hero-copy,.hero-card,.hero-stat,.section-card,.principle,.trust-card,.cta-card,.eyebrow) {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  body.lfx-about-editorial #main-content :is(.hero-copy,.hero-card,.section-card,.principle,.trust-card,.cta-card,.eyebrow) {
+    padding-inline: 0 !important;
+  }
+  body.lfx-about-editorial #main-content :is(.principle,.trust-card) { padding-block: 0; }
+  body.lfx-about-editorial #main-content :is(.principles,.trust-grid) { gap: clamp(18px,3vw,36px); }
+  body.lfx-about-editorial #main-content .cta-actions a.btn {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    min-width: 0;
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+  body.lfx-about-editorial #main-content .cta-actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+</style></head>
+<body class="lfx-about-editorial">
   <a class="site-skip-link" href="#main-content">Skip to content</a>
   <header class="shell">
     <div class="brand-lockup">
