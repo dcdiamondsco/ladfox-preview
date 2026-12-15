@@ -73,21 +73,22 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 <link rel="stylesheet" href="/ladfox-preview/brand-fixed.css?v=20261212z"><script src="/ladfox-preview/brand-fixed.js" defer></script>
 <link rel="stylesheet" href="/ladfox-preview/wa-logo.css">
 <style>
-.gallery .stage img,.stage img.is-side{transform:none;mask-image:none;-webkit-mask-image:none}
-.gallery .stage{display:grid;place-items:center}.gallery .stage img{object-fit:contain}
-.thumbs button{flex-basis:76px}.info{padding-top:10px}
-.price[hidden]{display:none}.price{margin:22px 0 0!important}
+.gallery .stage img,.stage img.is-side{mask-image:none;-webkit-mask-image:none}
+.gallery .stage{display:grid;place-items:center}.gallery .stage img{object-fit:contain;transform:scale(.94)}
+.thumbs button{flex-basis:84px}.info{padding-top:0}
+.price{margin:0 0 8px!important}
 .stone-fixed{border:1px solid rgba(255,255,255,.28);padding:14px 16px;border-radius:3px;font-size:.9rem;font-weight:600}
-.selectors{display:grid;grid-template-columns:1fr 1fr;gap:16px}.selectors fieldset{margin-top:26px}
+.selectors{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.selectors fieldset{margin-top:26px}
 .selectors select{max-width:100%;width:100%}.order-below{max-width:520px}
 .hint{color:#a29d93;font-size:.82rem;margin:8px 0 0}.specs-head{margin-top:38px}
-@media(max-width:560px){.selectors{grid-template-columns:1fr}.gallery{min-height:0;margin-bottom:18px}.gallery .stage{width:100%}.thumbs{margin-top:10px!important}.product{gap:20px}}
+@media(min-width:861px){.about{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}.about .trilogy-story{grid-column:1}.about .order-below{grid-column:2;grid-row:1;max-width:none}.info{align-self:center}}
+@media(max-width:560px){.selectors{grid-template-columns:1fr 1fr}.gallery .stage{width:min(100%,calc(100svh - 300px))}.product{gap:26px}}
+@media(max-width:380px){.selectors{grid-template-columns:1fr}}
 </style></head>
 <body data-reveal-none>
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="topbar"><div class="shell"><a class="brand" href="/ladfox-preview/" aria-label="Ladfox home"><img class="brand-logo" src="/ladfox-preview/Images/ladfox-logo-420.webp" alt="Ladfox" width="1536" height="1021" /></a></div></header>
 <main id="main-content"><div class="shell">
-<a class="crumb" href="/ladfox-preview/">&larr; Back</a>
 <h1 class="ptitle">Our Trilogy Ring</h1>
 <p class="sub psub">An oval centre stone framed by two pear-shaped diamonds.</p>
 <div class="product">
@@ -99,6 +100,7 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
     </div>
   </div>
   <form class="info" id="buyForm" novalidate>
+    <p class="price" id="price" aria-live="polite">From &pound;1,999</p>
     <fieldset><legend>Centre stone</legend><div class="stone-fixed">Lab-grown oval diamond</div></fieldset>
     <fieldset><legend>Metal</legend><div class="opts opts--metal">
       <label class="opt"><input type="radio" name="metal" value="18k Yellow Gold" checked /><span>18k Gold</span></label>
@@ -115,13 +117,12 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
       <fieldset><legend><label for="colour">Colour</label></legend><select id="colour"><option>D</option><option>E</option><option selected>F</option><option>G</option></select></fieldset>
       <fieldset><legend><label for="clarity">Clarity</label></legend><select id="clarity"><option>SI1</option><option selected>VS2</option><option>VS1</option><option>VVS2</option><option>VVS1</option><option>FL</option></select></fieldset>
     </div>
-    <p class="price" id="price" hidden aria-live="polite"></p>
-    <p class="hint" id="selectionHint">Select a centre stone size and ring size to see your price.</p>
+    <p class="hint" id="selectionHint">Select a centre stone size to see your price.</p>
     <button class="buy" id="buyBtn" type="button" disabled>Preview only — checkout unavailable</button>
     <p class="err" id="err" role="alert"></p>
   </form>
 </div>
-<section class="about"><h2>Three stones, one balanced design</h2><p>The oval lab-grown centre stone is framed by pear-shaped side diamonds. Each ring is made to order, typically within five weeks.</p>
+<section class="about"><div class="trilogy-story"><h2>Three stones, one balanced design</h2><p>The oval lab-grown centre stone is framed by pear-shaped side diamonds. Each ring is made to order, typically within five weeks.</p></div>
 <div class="order-below"><label class="lbl" for="engraving">Complimentary engraving (optional)</label><input id="engraving" form="buyForm" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Forever yours" /><p class="help" id="engCount"></p>
 <label class="help" style="display:flex;align-items:flex-start;gap:10px;margin-top:18px"><input id="terms" type="checkbox" form="buyForm" style="margin-top:5px" /> <span>I agree to the <a href="/ladfox-preview/terms-and-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span></label></div>
 </section></div></main>
@@ -148,7 +149,7 @@ const colour={D:0,E:-60,F:-120,G:-220};
 const metal={'14k Yellow Gold':-120,'18k Yellow Gold':0,'14k White Gold':-40,'18k White Gold':80,'14k Rose Gold':-40,'18k Rose Gold':80,Platinum:220};
 const chosenMetal=()=>form.querySelector('input[name=metal]:checked').value;
 const price=()=>Math.max(1999,Math.round(1999*mult(parseFloat(size.value))*clarity[document.getElementById('clarity').value]+colour[document.getElementById('colour').value]+metal[chosenMetal()]+45));
-function sync(){const complete=!!(size.value&&ring.value);priceEl.hidden=!complete;hint.hidden=complete;if(complete)priceEl.textContent='£'+price().toLocaleString('en-GB')}
+function sync(){const complete=!!size.value;hint.hidden=complete;priceEl.textContent=complete?String.fromCharCode(163)+price().toLocaleString('en-GB'):'From '+String.fromCharCode(163)+'1,999'}
 form.addEventListener('change',sync);document.getElementById('engraving').addEventListener('input',e=>document.getElementById('engCount').textContent=e.target.value.length+' / 20 characters');
 form.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err'),btn=document.getElementById('buyBtn');err.textContent='';if(!size.value||!ring.value){err.textContent='Select a centre stone size and ring size first.';(!size.value?size:ring).focus();return}if(!document.getElementById('terms').checked){err.textContent='Please accept the Terms & Conditions.';document.getElementById('terms').focus();return}
 btn.disabled=true;btn.textContent='Opening secure checkout...';
