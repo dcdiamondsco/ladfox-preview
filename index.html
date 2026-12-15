@@ -2255,6 +2255,21 @@
   </script>
 <style>@media(max-width:720px){.topbar .menu-shell{display:none!important}}</style>
 <style>.hero-heading-line--gap{font-size:.72em}</style>
+<style id="lfx-skip-keyboard-only">
+html:not(.lfx-keyboard-tab) body a.site-skip-link {
+  clip-path: inset(50%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
+<script>
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Tab") document.documentElement.classList.add("lfx-keyboard-tab");
+}, true);
+document.addEventListener("pointerdown", function () {
+  document.documentElement.classList.remove("lfx-keyboard-tab");
+}, true);
+</script>
 </head>
 
 <body>
