@@ -3426,6 +3426,22 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,ht
   html body main .hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink).lfx-mobile-pending{opacity:1!important;transform:none!important;transition:none!important}
 }
 </style>
+<style>
+@media(max-width:720px){
+  html body main .hero .home-start-actions.lfx-moved-actions{gap:12px!important;padding:0 16px!important;box-sizing:border-box!important}
+  html body main .hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink){height:160px!important;min-height:160px!important;max-height:160px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:16px!important;background:#000!important;color:#fff!important;font-size:1.3rem!important;font-weight:800!important;text-align:center!important;justify-content:center!important;padding:0 16px!important;isolation:isolate}
+  html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video,
+  html body main .hero .lfx-moved-actions a#ringDesignerLink::before{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:.65!important;filter:grayscale(1)!important;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)!important;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)!important;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important}
+  html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video{object-fit:cover!important;object-position:center!important;transform:none!important}
+  html body main .hero .lfx-moved-actions a#ringDesignerLink::before{background-image:var(--cta-img)!important;background-position:center!important;background-size:cover!important;transform:none!important}
+  html body main .hero .lfx-moved-actions a#ringBrowseLink:is(.lfx-active,:focus-visible) .lfx-cta-video,
+  html body main .hero .lfx-moved-actions a#ringDesignerLink:is(.lfx-active,:focus-visible)::before{opacity:1!important;transform:scale(1.04)!important}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+  html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video,
+  html body main .hero .lfx-moved-actions a#ringDesignerLink::before{transition:none!important;transform:none!important}
+}
+</style>
 </body>
 </html>
 
