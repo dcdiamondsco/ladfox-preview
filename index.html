@@ -3500,7 +3500,7 @@ html body footer.lfx-footer :is(.scroll-blackout,.lfx-ra) {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (motion.matches) return;
   const targets = [
-    ".home-process .home-section-heading", ".home-process .hp-step",
+    ".home-process .home-section-heading", ".home-process .hp-step", ".home-process .hp-actions",
     ".home-personal > div:first-child > :is(p,h2)", ".home-faq .home-section-heading", ".home-faq details",
     ".lfx-design-cta-wrap", ".lfx-former", ".lfx-footer__in > *"
   ];
@@ -3519,7 +3519,7 @@ html body footer.lfx-footer :is(.scroll-blackout,.lfx-ra) {
   let target;
   try { target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
   for (const el of groups) {
-    if ((target && el.contains(target)) || el.getBoundingClientRect().top < innerHeight * .92) continue;
+    if (!el.getClientRects().length || (target && el.contains(target)) || el.getBoundingClientRect().top < innerHeight * .92) continue;
     el.classList.add("lfx-waiting");
     el.addEventListener("focusin", () => reveal(el, false), {once:true});
     observer.observe(el);
@@ -3625,6 +3625,24 @@ html body main .home-personal h2#personalHeading {
     position:static!important; opacity:1!important; pointer-events:auto!important;
   }
   html body main .home-process .hp-dots { display:none!important; }
+}
+</style>
+<style id="lfx-equal-home-section-spacing">
+html body { --lfx-home-section-gap:clamp(64px,7.4vw,104px); }
+html body main #our-process.hero .hero-grid > .hero-card { margin-block-end:0!important; }
+html body main #our-process.hero .hero-grid > :is(.home-start-actions.lfx-moved-actions,.testimonials,.home-process),
+html body main > :is(.home-personal.home-section,.home-faq.home-section) {
+  margin-block-start:var(--lfx-home-section-gap)!important;
+  margin-block-end:0!important;
+}
+html body main #our-process.hero .hero-grid > .testimonials { padding-block:0!important; }
+html body main > :is(.home-personal.home-section,.home-faq.home-section) { padding-block:0!important; }
+html body main { padding-block-end:0!important; }
+html body > .lfx-design-cta-wrap { margin-block:var(--lfx-home-section-gap) 0!important; }
+html body > .lfx-design-cta-wrap + .lfx-former { margin-block:22px 0!important; }
+html body > footer.lfx-footer {
+  margin-block-start:var(--lfx-home-section-gap)!important;
+  padding-block-start:0!important;
 }
 </style>
 </body>
