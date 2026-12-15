@@ -2335,7 +2335,7 @@ document.addEventListener("pointerdown", function () {
         <aside class="hero-card" aria-label="LADFOX studio promise">
           <div class="hero-visual">
             <div class="ring-rotator" data-ring-rotator>
-              <img src="Images/rings/ladfox-ring-home-01.webp" data-styles="home" alt="Platinum signature trilogy ring" width="1200" height="1200" decoding="async" class="is-active" fetchpriority="high" loading="eager" />
+              <img src="Images/rings/ladfox-ring-home-01.webp" data-lfx-first-sparkle data-styles="home" alt="Platinum signature trilogy ring" width="1200" height="1200" decoding="async" class="is-active" fetchpriority="high" loading="eager" />
               <img src="Images/rings/ladfox-ring-home-05.webp" data-styles="home" alt="Yellow gold ring with oval and pear diamonds and engraved band" width="1200" height="1200" decoding="async" loading="lazy" />
               <img src="Images/rings/ladfox-ring-home-06.webp" data-styles="home" alt="Platinum oval diamond solitaire ring" width="1200" height="1200" decoding="async" loading="lazy" />
               <img src="Images/rings/ladfox-ring-home-07.webp" data-styles="home" alt="Platinum ring with marquise alexandrite and diamond leaf cluster" width="1200" height="1200" decoding="async" loading="lazy" />
@@ -3677,6 +3677,52 @@ html body main #our-process .home-process .hp-actions .hp-view-rings:is(:hover,:
   background:#fff!important; color:#000!important;
 }
 </style>
+<style id="lfx-first-hero-sparkle">
+.lfx-hero-diamond-glint {
+  position:absolute; z-index:3; pointer-events:none; width:clamp(18px,2.5vw,30px); aspect-ratio:1;
+  translate:-50% -50%; opacity:0; transform:scale(.24) rotate(-12deg);
+  background:radial-gradient(circle, #fff 0%, rgba(255,255,255,.6) 7%, rgba(218,235,255,.24) 23%, transparent 62%);
+}
+.lfx-hero-diamond-glint::before {
+  content:""; position:absolute; inset:0; background:#fff;
+  clip-path:polygon(50% 0,55% 44%,100% 50%,55% 56%,50% 100%,45% 56%,0 50%,45% 44%);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .lfx-hero-diamond-glint.is-glinting { animation:lfx-first-diamond-flash .63s ease-in-out both; }
+}
+@keyframes lfx-first-diamond-flash {
+  0%,100% { opacity:0; transform:scale(.24) rotate(-12deg); }
+  42% { opacity:.9; transform:scale(1) rotate(0deg); }
+  73% { opacity:.27; transform:scale(.68) rotate(6deg); }
+}
+</style>
+<script id="lfx-first-hero-sparkle-script">
+(function(){
+  const img=document.querySelector("[data-lfx-first-sparkle]");
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  if (!img || motion.matches) return;
+  const rotator=img.parentElement, glint=document.createElement("span");
+  function launch(){
+    if (!img.classList.contains("is-active") || document.hidden || motion.matches || !img.naturalWidth) return;
+    const frame=rotator.getBoundingClientRect(), rect=img.getBoundingClientRect(), style=getComputedStyle(img);
+    if (!rect.width || !rect.height || rect.bottom<=0 || rect.top>=innerHeight) return;
+    const p=["paddingLeft","paddingRight","paddingTop","paddingBottom"].map(k=>parseFloat(style[k])||0);
+    const w=rect.width-p[0]-p[1], h=rect.height-p[2]-p[3], scale=Math.min(w/img.naturalWidth,h/img.naturalHeight);
+    const iw=img.naturalWidth*scale, ih=img.naturalHeight*scale;
+    // First image's central diamond facet, measured in source-image coordinates.
+    glint.style.left=(rect.left-frame.left+p[0]+(w-iw)/2+iw*.507)+"px";
+    glint.style.top=(rect.top-frame.top+p[2]+(h-ih)/2+ih*.226)+"px";
+    glint.className="lfx-hero-diamond-glint is-glinting";
+    glint.setAttribute("aria-hidden","true");
+    rotator.appendChild(glint);
+    glint.addEventListener("animationend",()=>glint.remove(),{once:true});
+    window.setTimeout(()=>glint.remove(),900);
+  }
+  function afterLoad(){window.setTimeout(launch,650);}
+  if (img.complete) afterLoad();
+  else img.addEventListener("load",afterLoad,{once:true});
+})();
+</script>
 </body>
 </html>
 
