@@ -518,14 +518,21 @@
   body.lfx-about-editorial #main-content :is(.principle,.trust-card) { padding-block: 0; }
   body.lfx-about-editorial #main-content :is(.principles,.trust-grid) { gap: clamp(18px,3vw,36px); }
   body.lfx-about-editorial #main-content .cta-actions a.btn {
+    border: 1px solid rgba(255,255,255,.32) !important;
+    border-radius: 999px !important;
     background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
     color: #fff !important;
+    box-shadow: none !important;
     min-width: 0;
-    text-decoration: underline;
-    text-underline-offset: .24em;
+    min-height: 44px;
+    padding: 12px 22px;
+    text-decoration: none !important;
+    text-align: center;
+  }
+  body.lfx-about-editorial #main-content .cta-actions a.btn-primary {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #0b0c10 !important;
   }
   body.lfx-about-editorial #main-content .cta-actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 </style></head>
@@ -709,7 +716,7 @@
 
           <div class="cta-actions">
             <a class="btn btn-primary" href="contact-us.html">Start a bespoke jewellery enquiry</a>
-            <a class="btn btn-secondary" href="diamonds.html">Explore lab grown diamonds</a>
+            <a class="btn btn-secondary" href="https://dcdiamondsco.github.io/ladfox-preview/ring-gallery.html">View rings</a>
           </div>
         </div>
       </div>
