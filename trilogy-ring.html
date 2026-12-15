@@ -77,7 +77,7 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 .gallery .stage{display:grid;place-items:center}.gallery .stage img{object-fit:contain;transform:scale(.94)}
 .thumbs button{flex-basis:84px}.info{padding-top:0}
 .price{margin:0 0 8px!important}
-.stone-fixed{border:1px solid rgba(255,255,255,.28);padding:14px 16px;border-radius:3px;font-size:.9rem;font-weight:600}
+.stone-fixed{display:flex;align-items:center;width:240px;max-width:100%;min-height:50px;border:1px solid rgba(255,255,255,.28);padding:14px 16px;border-radius:3px;font-size:.9rem;font-weight:600}
 .selectors{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.selectors fieldset{margin-top:26px}
 .selectors select{max-width:100%;width:100%}.order-below{max-width:520px}
 .hint{color:#a29d93;font-size:.82rem;margin:8px 0 0}.specs-head{margin-top:38px}
@@ -92,12 +92,12 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 <h1 class="ptitle">Our Trilogy Ring</h1>
 <p class="sub psub">An oval centre stone framed by two pear-shaped diamonds.</p>
 <div class="product">
-  <div class="gallery"><div class="stage"><img id="mainImg" src="/ladfox-preview/Images/signature-trilogy/trilogy-1.png" alt="Our Trilogy ring, view 1" width="1254" height="1254" /></div>
+  <div class="gallery"><div class="stage"><img id="mainImg" src="/ladfox-preview/Images/signature-trilogy/trilogy-3.png" alt="Our Trilogy ring, front view" width="1536" height="1024" /></div>
     <div class="thumbs" role="group" aria-label="Choose a view">
-      <button type="button" data-view="one" aria-pressed="true" aria-label="View 1"><img src="/ladfox-preview/Images/signature-trilogy/trilogy-1.png" alt="" loading="lazy" /></button>
-      <button type="button" data-view="two" aria-pressed="false" aria-label="View 2"><img src="/ladfox-preview/Images/signature-trilogy/trilogy-2.png" alt="" loading="lazy" /></button>
-      <button type="button" data-view="three" aria-pressed="false" aria-label="View 3"><img src="/ladfox-preview/Images/signature-trilogy/trilogy-3.png" alt="" loading="lazy" /></button>
-      <button type="button" data-view="four" aria-pressed="false" aria-label="View 4"><img src="/ladfox-preview/Images/signature-trilogy/trilogy-4.png" alt="" loading="lazy" /></button>
+      <button type="button" data-view="front" aria-pressed="true" aria-label="Front view"><img src="/ladfox-preview/Images/signature-trilogy/trilogy-3.png" alt="" loading="lazy" /></button>
+      <button type="button" data-view="angle" aria-pressed="false" aria-label="Angled view"><img src="/ladfox-preview/Images/signature-trilogy/trilogy-4.png" alt="" loading="lazy" /></button>
+      <button type="button" data-view="side" aria-pressed="false" aria-label="Side view"><img src="/ladfox-preview/Images/signature-trilogy/trilogy-1.png" alt="" loading="lazy" /></button>
+      <button type="button" data-view="back" aria-pressed="false" aria-label="Reverse side view"><img src="/ladfox-preview/Images/signature-trilogy/trilogy-2.png" alt="" loading="lazy" /></button>
     </div>
   </div>
   <form class="info" id="buyForm" novalidate>
@@ -139,7 +139,7 @@ const form=document.getElementById('buyForm'), priceEl=document.getElementById('
 const size=document.getElementById('stoneSize'), ring=document.getElementById('ringSize');
 for(let n=5;n<=60;n++){let v=(n/10).toFixed(1);size.add(new Option(v+' ct',v+' ct'))}
 for(const letter of 'JKLMNOPQ'){ring.add(new Option(letter,letter));if(letter!=='Q')ring.add(new Option(letter+' 1/2',letter+' 1/2'))}
-const imgs={one:'/ladfox-preview/Images/signature-trilogy/trilogy-1.png',two:'/ladfox-preview/Images/signature-trilogy/trilogy-2.png',three:'/ladfox-preview/Images/signature-trilogy/trilogy-3.png',four:'/ladfox-preview/Images/signature-trilogy/trilogy-4.png'};
+const imgs={front:'/ladfox-preview/Images/signature-trilogy/trilogy-3.png',angle:'/ladfox-preview/Images/signature-trilogy/trilogy-4.png',side:'/ladfox-preview/Images/signature-trilogy/trilogy-1.png',back:'/ladfox-preview/Images/signature-trilogy/trilogy-2.png'};
 document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainImg').src=imgs[b.dataset.view];document.getElementById('mainImg').alt='Our Trilogy ring, '+b.getAttribute('aria-label');document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
 const mult=n=>n<=1?1:n<=1.2?1.05:n<=1.5?1.12:n<=1.8?1.22:n<=2.2?1.339:n<=2.5?1.48:n<=3?1.68:n<=3.5?1.92:n<=4?2.2:n<=4.5?2.54:n<=5?2.9:n<=5.5?3.28:3.68;
 const clarity={SI1:1,VS2:1.03,VS1:1.06,VVS2:1.09,VVS1:1.12,FL:1.18};
@@ -156,6 +156,6 @@ if(new URLSearchParams(location.search).get('checkout')==='cancelled')document.g
 sync();
 })();
 </script>
-<style id="trilogy-perfect-ring-match">@media(min-width:861px){.gallery .stage img,.gallery .stage img.is-side{transform:translateY(-8%) scale(.55)!important}}</style>
+<style id="trilogy-perfect-ring-match">.gallery .stage img,.gallery .stage img.is-side{transform:none!important;object-fit:contain!important}</style>
 </body></html>
 
