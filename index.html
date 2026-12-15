@@ -2379,8 +2379,8 @@ document.addEventListener("pointerdown", function () {
 
 
         <div class="home-start-actions lfx-moved-actions">
-                  <a class="btn btn-soft" id="ringBrowseLink" href="/ring-gallery.html"><span class="lfx-editorial-label">Our Work</span></a>
-                  <a class="btn btn-primary" id="ringDesignerLink" href="/account?start=design"><img class="lfx-full-design-sketch" src="https://ladfox.com/Images/josh-sketch.jpg" alt="" decoding="async"><span class="lfx-editorial-label">Get a design</span></a>
+                  <a class="btn btn-soft" id="ringBrowseLink" aria-label="Our Work" href="/ring-gallery.html"><svg class="lfx-editorial-label" viewBox="0 0 500 180" preserveAspectRatio="none" aria-hidden="true" focusable="false"><text x="250" y="79" textLength="392" lengthAdjust="spacingAndGlyphs">OUR</text><text x="250" y="170" textLength="472" lengthAdjust="spacingAndGlyphs">WORK</text></svg></a>
+                  <a class="btn btn-primary" id="ringDesignerLink" aria-label="Get a Design" href="/account?start=design"><img class="lfx-full-design-sketch" src="https://ladfox.com/Images/josh-sketch.jpg" alt="" decoding="async"><svg class="lfx-editorial-label" viewBox="0 0 500 180" preserveAspectRatio="none" aria-hidden="true" focusable="false"><text x="250" y="79" textLength="421" lengthAdjust="spacingAndGlyphs">GET A</text><text x="250" y="170" textLength="472" lengthAdjust="spacingAndGlyphs">DESIGN</text></svg></a>
                 </div>
 
         <section class="testimonials" data-lfx-home-reveal aria-label="Client testimonials">
@@ -3522,7 +3522,7 @@ html body footer.lfx-footer :is(.scroll-blackout,.lfx-ra) {
 })();
 </script>
 <style id="lfx-editorial-home-cards">
-/* Keep both links still. Give the artwork and each white label their own space. */
+/* Oversized white lettering sits behind the moving ring and full sketch. */
 html body main #our-process.hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink),
 html body main #our-process.hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink):is(:hover,:focus-visible,:active,.lfx-active,.scroll-blackout,.lfx-mobile-pending) {
   position:relative!important; isolation:isolate; overflow:hidden!important;
@@ -3536,34 +3536,33 @@ html body main #our-process.hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDe
   outline:2px solid #fff!important; outline-offset:4px;
 }
 html body main #our-process.hero .lfx-moved-actions .lfx-editorial-label {
-  position:absolute; inset:auto 0 12px; z-index:3; pointer-events:none;
-  display:block; text-align:center;
-  font:700 clamp(1.625rem,7.8cqi,2.625rem)/1 "Cormorant Garamond",Georgia,serif;
-  text-transform:uppercase; letter-spacing:.035em;
-  color:#fff!important; opacity:1!important; text-shadow:none;
+  position:absolute!important; inset:2% 1.5% auto!important;
+  width:97%!important; height:96%!important;
+  display:block!important; overflow:visible; z-index:1; pointer-events:none;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:104px; font-weight:700;
+  fill:#fff; text-anchor:middle; opacity:1!important;
 }
 html body main #our-process.hero .lfx-moved-actions a#ringDesignerLink::before,
 html body main #our-process.hero .lfx-moved-actions a#ringDesignerLink::after {
   content:none!important; display:none!important;
 }
 html body main #our-process.hero .lfx-moved-actions a#ringDesignerLink img.lfx-full-design-sketch {
-  display:block!important; position:absolute!important; top:0!important; left:7%!important;
-  width:86%!important; height:calc(100% - 58px)!important;
+  display:block!important; position:absolute!important; top:50%!important; left:50%!important;
+  width:min(62%, 265px)!important; height:auto!important; aspect-ratio:2;
   max-width:none!important; max-height:none!important;
-  object-fit:contain!important; object-position:center!important; transform:none!important;
-  opacity:1!important; filter:contrast(1.14); z-index:2; pointer-events:none;
-  -webkit-mask-image:none!important; mask-image:none!important;
+  object-fit:contain!important; object-position:center!important; transform:translate(-50%,-50%)!important;
+  opacity:.84!important; filter:contrast(1.18); z-index:3; pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 12%,#000 87%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 12%,#000 87%,transparent);
+  -webkit-mask-composite:source-in; mask-composite:intersect;
   animation:none!important; transition:none!important;
 }
 html body main #our-process.hero .lfx-moved-actions a#ringBrowseLink video.lfx-cta-video,
 html body main #our-process.hero .lfx-moved-actions a#ringBrowseLink:is(:hover,:focus-visible,.lfx-active) video.lfx-cta-video {
-  inset:34% auto auto 50%!important; height:172%!important;
-  z-index:2!important; opacity:.92!important;
+  inset:50% auto auto 50%!important; height:222%!important;
+  z-index:3!important; opacity:.86!important;
   animation:none!important; transition:none!important;
-}
-@media(max-width:720px) {
-  html body main #our-process.hero .lfx-moved-actions .lfx-editorial-label { bottom:11px; }
-  html body main #our-process.hero .lfx-moved-actions a#ringDesignerLink img.lfx-full-design-sketch { height:calc(100% - 48px)!important; }
 }
 </style>
 <style id="lfx-home-section-spacing">
