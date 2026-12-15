@@ -3485,12 +3485,12 @@ html body footer.lfx-footer :is(.scroll-blackout,.lfx-ra) {
   html body main [data-lfx-home-reveal].lfx-waiting,
   html body footer [data-lfx-home-reveal].lfx-waiting,
   html body > [data-lfx-home-reveal].lfx-waiting {
-    opacity:0!important; translate:0 10px;
+    opacity:0!important; translate:0 14px;
   }
   html body main [data-lfx-home-reveal].lfx-arriving,
   html body footer [data-lfx-home-reveal].lfx-arriving,
   html body > [data-lfx-home-reveal].lfx-arriving {
-    transition:opacity .34s ease-out, translate .34s ease-out!important;
+    transition:opacity .46s ease-out, translate .46s ease-out!important;
     opacity:1!important; translate:0 0;
   }
 }
@@ -3500,36 +3500,69 @@ html body footer.lfx-footer :is(.scroll-blackout,.lfx-ra) {
   if (!("IntersectionObserver" in window)) return;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (motion.matches) return;
-  const targets = [
+  // Keep the hero title, primary image and fixed navigation visible at first paint.
+  // Targets are the actual text, image and control items, not their enclosing sections.
+  const selectors = [
     ".lfx-promise-group .hero-promise-title", ".lfx-promise-group .hero-promise > li",
-    ".lfx-moved-actions > a", ".testimonials > :is(h2,.testimonials-slider,.testimonials-controls)",
-    ".home-process .home-section-heading", ".home-process .hp-step > :is(.hp-media,figcaption)",
-    ".home-process .hp-actions > a",
-    ".home-personal > div:first-child > :is(p,h2)", ".home-faq .home-section-heading", ".home-faq details",
-    ".lfx-design-cta-wrap", ".lfx-former", ".lfx-footer__in > *"
+    ".lfx-moved-actions > a",
+    ".testimonials > h2", ".testimonials .testimonial > :is(img,p,strong)",
+    ".testimonials-controls > *",
+    ".home-process .home-section-heading", ".home-process .hp-step > .hp-media",
+    ".home-process .hp-step figcaption > *", ".home-process .hp-actions > a",
+    ".home-personal > div:first-child > :is(p,h2)",
+    ".home-faq .home-section-heading", ".home-faq details > :is(summary,p)",
+    ".lfx-design-cta-wrap > a", ".lfx-footer__in > p", ".lfx-footer__links > a"
   ];
-  for (const el of document.querySelectorAll(targets.join(","))) el.setAttribute("data-lfx-home-reveal","");
-  const groups = [...document.querySelectorAll("[data-lfx-home-reveal]")];
+  const targets = [...document.querySelectorAll(selectors.join(","))];
+  let anchor;
+  try { anchor=location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
   function reveal(el, animate) {
     if (!el.classList.contains("lfx-waiting")) return;
-    if (animate) el.classList.add("lfx-arriving");
-    el.classList.remove("lfx-waiting");
     observer.unobserve(el);
-    if (animate) window.setTimeout(() => el.classList.remove("lfx-arriving"), 380);
+    const show=()=>{
+      if (!el.classList.contains("lfx-waiting")) return;
+      if (animate && !motion.matches) {
+        el.classList.add("lfx-arriving");
+        window.setTimeout(()=>el.classList.remove("lfx-arriving"),500);
+      }
+      el.classList.remove("lfx-waiting");
+    };
+    // Give initially visible items a painted start state as well.
+    if (animate && !motion.matches) requestAnimationFrame(()=>requestAnimationFrame(show));
+    else show();
   }
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) reveal(entry.target, true);
-  }, {rootMargin:"0px 0px -5% 0px",threshold:0});
-  let target;
-  try { target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
-  for (const el of groups) {
-    if (!el.getClientRects().length || (target && el.contains(target)) || el.getBoundingClientRect().top < innerHeight * .92) continue;
+  function watch(){
+    const band=Math.round(innerHeight*.04);
+    return new IntersectionObserver(entries=>{
+      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target,true);
+    },{rootMargin:`0px 0px -${band}px 0px`,threshold:0});
+  }
+  let observer=watch(), resizeFrame;
+  for (const el of targets) {
+    if (!el.getClientRects().length || (anchor && (el.contains(anchor) || anchor.contains(el)))) continue;
+    el.setAttribute("data-lfx-home-reveal","");
     el.classList.add("lfx-waiting");
-    el.addEventListener("focusin", () => reveal(el, false), {once:true});
+    el.addEventListener("focusin",()=>reveal(el,false),{once:true});
     observer.observe(el);
   }
-  if (motion.addEventListener) motion.addEventListener("change", e => {
-    if (e.matches) groups.forEach(el => reveal(el, false));
+  // In the footer, end-of-page scrolling can stop before the inset trigger line.
+  function endOfPage(){
+    const root=document.documentElement;
+    if (scrollY+innerHeight<root.scrollHeight-2) return;
+    for (const el of targets) if (el.getBoundingClientRect().top<innerHeight) reveal(el,true);
+  }
+  addEventListener("scroll",endOfPage,{passive:true});
+  addEventListener("resize",()=>{
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{
+      observer.disconnect();
+      observer=watch();
+      for (const el of targets) if (el.classList.contains("lfx-waiting")) observer.observe(el);
+      endOfPage();
+    });
+  },{passive:true});
+  motion.addEventListener?.("change",e=>{
+    if (e.matches) targets.forEach(el=>reveal(el,false));
   });
 })();
 </script>
@@ -3662,7 +3695,7 @@ html body main #our-process .home-process .lfx-process-steps[data-lfx-scroll-ste
     opacity:0!important;
   }
   html body main #our-process .home-process .lfx-process-steps[data-lfx-scroll-steps] .hp-step.lfx-arriving {
-    transition:opacity .34s ease-out, translate .34s ease-out!important;
+    transition:opacity .46s ease-out, translate .46s ease-out!important;
   }
 }
 html body main #our-process.hero .hero-grid > :is(.home-start-actions.lfx-moved-actions,.testimonials,.home-process) {
@@ -3730,11 +3763,11 @@ html body main #our-process .home-process .hp-actions .hp-view-rings:is(:hover,:
 /* Override the still-card rules only for the once-per-visit scroll entrance. */
 @media(prefers-reduced-motion:no-preference) {
   html body main #our-process.hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink)[data-lfx-home-reveal].lfx-waiting {
-    opacity:0!important; translate:0 10px;
+    opacity:0!important; translate:0 14px;
   }
   html body main #our-process.hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink)[data-lfx-home-reveal].lfx-arriving {
     opacity:1!important; translate:0 0;
-    transition:opacity .34s ease-out, translate .34s ease-out!important;
+    transition:opacity .46s ease-out, translate .46s ease-out!important;
   }
 }
 </style>
