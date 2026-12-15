@@ -107,9 +107,6 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
       <label class="opt"><input type="radio" name="metal" value="18k White Gold" /><span>18k White Gold</span></label>
       <label class="opt"><input type="radio" name="metal" value="18k Rose Gold" /><span>18k Rose Gold</span></label>
       <label class="opt"><input type="radio" name="metal" value="Platinum" /><span>Platinum</span></label>
-      <label class="opt"><input type="radio" name="metal" value="14k Yellow Gold" /><span>14k Gold</span></label>
-      <label class="opt"><input type="radio" name="metal" value="14k White Gold" /><span>14k White Gold</span></label>
-      <label class="opt"><input type="radio" name="metal" value="14k Rose Gold" /><span>14k Rose Gold</span></label>
     </div></fieldset>
     <div class="selectors">
       <fieldset><legend><label for="stoneSize">Centre stone size</label></legend><select id="stoneSize" required><option value="">Select size</option></select></fieldset>
@@ -158,4 +155,6 @@ if(new URLSearchParams(location.search).get('checkout')==='cancelled')document.g
 sync();
 })();
 </script>
+<script id="perfect-ring-alignment">(function(){var g=document.querySelector(".gallery"),mq=matchMedia("(min-width:861px)");function place(){g.style.marginTop="";if(!mq.matches)return;var t=g.getBoundingClientRect().top+window.scrollY;g.style.marginTop=(-t)+"px"}place();addEventListener("resize",place);addEventListener("load",place);setTimeout(place,600)})();</script>
+<script>(function(){var mq=matchMedia("(min-width:861px)"),info=document.getElementById("buyForm"),th=document.querySelector(".thumbs"),mo=document.querySelector(".opts--metal");if(!info||!th||!mo)return;function al(){info.style.marginTop="";if(!mq.matches)return;var t=th.getBoundingClientRect(),m=mo.getBoundingClientRect();var d=(t.top+t.height/2)-(m.top+m.height/2);if(d>0)info.style.marginTop=d+"px"}function run(){requestAnimationFrame(function(){requestAnimationFrame(al)})}run();addEventListener("load",run);addEventListener("resize",run);document.fonts&&document.fonts.ready&&document.fonts.ready.then(run)})();</script>
 </body></html>
