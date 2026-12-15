@@ -831,6 +831,19 @@ html body main.wk .wk-btn {
 }
 html body main.wk .wk-hero .wk-cta { margin-top:24px!important; justify-content:center; align-items:center; }
 html body main.wk .wk-btn:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+</style><style id="lfx-wokingham-confidence-layout">
+html body main.wk .wk-stone-confidence > .wk-two {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center;
+  gap:clamp(18px,4vw,54px);
+}
+html body main.wk .wk-stone-confidence .wk-vidwrap {
+  width:100%!important; max-width:100%!important; min-width:0; margin:0!important;
+}
+html body main.wk .wk-stone-confidence .wk-vid { object-fit:contain; }
+html body main.wk .wk-stone-confidence .wk-card { min-width:0; }
+@media(max-width:860px) {
+  html body main.wk .wk-stone-confidence > .wk-two { grid-template-columns:minmax(0,1fr); }
+}
 </style></head>
 <body>
   <a class="site-skip-link" href="https://dcdiamondsco.github.io/ladfox-preview/wokingham.html#main-content">Skip to content</a>
@@ -920,9 +933,10 @@ html body main.wk .wk-btn:focus-visible { outline:2px solid #fff; outline-offset
       </ol>
     </section>
 
-    <section class="wk-sec" aria-label="Diamond sizes and shapes">
+    <section class="wk-sec wk-stone-confidence" aria-labelledby="wk-stone-heading">
+      <h2 id="wk-stone-heading">Choose your stone with confidence</h2>
       <div class="wk-two">
-        <div class="wk-vidwrap"><video class="wk-photo wk-vid" src="/Images/diamond-tweezer.mp4" poster="/Images/diamond-tweezer-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A round diamond held in tweezers, catching the light"></video><h3 class="wk-vidtitle">Choose your stone with confidence</h3></div>
+        <div class="wk-vidwrap"><video class="wk-photo wk-vid" src="/Images/diamond-tweezer.mp4" poster="/Images/diamond-tweezer-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A round diamond held in tweezers, catching the light"></video></div>
         <div class="wk-card">
           <p>At your consultation we talk through diamond shapes, sizes and budget. You&rsquo;ll be able to see how a stone will look on the hand before anything is ordered.</p>
           <ul><li>Round, oval, emerald, pear, marquise and more</li><li>Natural or lab-grown, with IGI or GIA reports</li><li>Compare carat sizes side by side against your budget</li></ul>
