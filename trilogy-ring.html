@@ -109,12 +109,8 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
       <label class="opt"><input type="radio" name="metal" value="Platinum" /><span>Platinum</span></label>
     </div></fieldset>
     <div class="selectors">
-      <fieldset><legend><label for="stoneSize">Centre stone size</label></legend><select id="stoneSize" required><option value="">Select size</option></select></fieldset>
       <fieldset><legend><label for="ringSize">UK ring size</label></legend><select id="ringSize" required><option value="">Select size</option></select></fieldset>
-      <fieldset><legend><label for="colour">Colour</label></legend><select id="colour"><option>D</option><option>E</option><option selected>F</option><option>G</option></select></fieldset>
-      <fieldset><legend><label for="clarity">Clarity</label></legend><select id="clarity"><option>SI1</option><option selected>VS2</option><option>VS1</option><option>VVS2</option><option>VVS1</option><option>FL</option></select></fieldset>
     </div>
-    <p class="hint" id="selectionHint">Select a centre stone size to see your price.</p>
     <button class="buy" id="buyBtn" type="button" disabled>Preview only - checkout unavailable</button>
     <p class="err" id="err" role="alert"></p>
   </form>
@@ -134,27 +130,13 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 <script src="/ladfox-preview/brand-fixed.js" defer></script>
 <script>
 (() => {
-const form=document.getElementById('buyForm'), priceEl=document.getElementById('price'), hint=document.getElementById('selectionHint');
-const size=document.getElementById('stoneSize'), ring=document.getElementById('ringSize');
-for(let n=5;n<=60;n++){let v=(n/10).toFixed(1);size.add(new Option(v+' ct',v+' ct'))}
+const form=document.getElementById('buyForm'), ring=document.getElementById('ringSize');
 for(const letter of 'JKLMNOPQ'){ring.add(new Option(letter,letter));if(letter!=='Q')ring.add(new Option(letter+' 1/2',letter+' 1/2'))}
 const imgs={front:'/ladfox-preview/Images/signature-trilogy/trilogy-3.png',angle:'/ladfox-preview/Images/signature-trilogy/trilogy-4.png',side:'/ladfox-preview/Images/signature-trilogy/trilogy-1.png',back:'/ladfox-preview/Images/signature-trilogy/trilogy-2.png'};
 document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mainImg').src=imgs[b.dataset.view];document.getElementById('mainImg').alt='Our Trilogy ring, '+b.getAttribute('aria-label');document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
-const mult=n=>n<=1?1:n<=1.2?1.05:n<=1.5?1.12:n<=1.8?1.22:n<=2.2?1.339:n<=2.5?1.48:n<=3?1.68:n<=3.5?1.92:n<=4?2.2:n<=4.5?2.54:n<=5?2.9:n<=5.5?3.28:3.68;
-const clarity={SI1:1,VS2:1.03,VS1:1.06,VVS2:1.09,VVS1:1.12,FL:1.18};
-const colour={D:0,E:-60,F:-120,G:-220};
-const metal={'14k Yellow Gold':-120,'18k Yellow Gold':0,'14k White Gold':-40,'18k White Gold':80,'14k Rose Gold':-40,'18k Rose Gold':80,Platinum:220};
-const chosenMetal=()=>form.querySelector('input[name=metal]:checked').value;
-const price=()=>Math.max(1999,Math.round(1999*mult(parseFloat(size.value))*clarity[document.getElementById('clarity').value]+colour[document.getElementById('colour').value]+metal[chosenMetal()]+45));
-function sync(){const complete=!!size.value;hint.hidden=complete;priceEl.textContent=complete?String.fromCharCode(163)+price().toLocaleString('en-GB'):'From '+String.fromCharCode(163)+'1,999'}
-form.addEventListener('change',sync);document.getElementById('engraving').addEventListener('input',e=>document.getElementById('engCount').textContent=e.target.value.length+' / 20 characters');
-form.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err'),btn=document.getElementById('buyBtn');err.textContent='';if(!size.value||!ring.value){err.textContent='Select a centre stone size and ring size first.';(!size.value?size:ring).focus();return}if(!document.getElementById('terms').checked){err.textContent='Please accept the Terms & Conditions.';document.getElementById('terms').focus();return}
-btn.disabled=true;btn.textContent='Opening secure checkout...';
-try{const response=await fetch('/.netlify/functions/create-trilogy-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId:'tr'+(crypto.randomUUID?crypto.randomUUID().replaceAll('-',''):String(Date.now())+Math.random().toString(36).slice(2)),engraving:document.getElementById('engraving').value,selections:{metal:chosenMetal(),shape:'Oval',stoneSize:size.value,clarity:document.getElementById('clarity').value,colour:document.getElementById('colour').value,ringSize:ring.value}})});const result=await response.json();if(!response.ok||!result.url)throw Error(result.error||'Checkout could not be started.');location.assign(result.url)}catch(ex){err.textContent=ex.message;btn.disabled=false;btn.textContent='Checkout securely'}});
-if(new URLSearchParams(location.search).get('checkout')==='cancelled')document.getElementById('err').textContent='Checkout was cancelled. Your selections are still here.';
-sync();
+document.getElementById('engraving').addEventListener('input',e=>document.getElementById('engCount').textContent=e.target.value.length+' / 20 characters');
 })();
 </script>
-<style id="trilogy-perfect-ring-match">.gallery .stage img,.gallery .stage img.is-side{object-fit:contain!important}@media(min-width:861px){.gallery .stage{overflow:visible}.gallery .stage img,.gallery .stage img.is-side{transform:translateY(-24%) scale(.76)!important}}@media(max-width:860px){.gallery .stage img,.gallery .stage img.is-side{transform:scale(.92)!important}}</style>
+<style id="trilogy-perfect-ring-match">.selectors{grid-template-columns:1fr}.gallery .stage img,.gallery .stage img.is-side{object-fit:contain!important}@media(min-width:861px){.gallery .stage{overflow:visible}.gallery .stage img,.gallery .stage img.is-side{transform:translateY(-24%) scale(.76)!important}}@media(max-width:860px){.gallery .stage img,.gallery .stage img.is-side{transform:scale(.92)!important}}</style>
 </body></html>
 
