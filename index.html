@@ -2370,7 +2370,7 @@ document.addEventListener("pointerdown", function () {
               <h1><span class="hero-kicker">Specialists in Bespoke Engagement Rings</span> <span class="hero-heading-line">Created personally for the one you love.</span></h1>
               <div class="hero-subcopy-row">
                 <div class="hero-subcopy">
-                  <p class="hero-getit"><span>We get it</span><span class="gi-sep"> - </span><span>It’s a big decision</span></p><div class="lfx-promise-group" data-lfx-home-reveal><p class="hero-promise-title"><strong>Our promise to you:</strong></p><ul class="hero-promise"><li>A one of a kind beautifully crafted ring</li><li>Personal guidance from design to finish</li><li>Lifetime warranty for extra peace of mind</li></ul></div>
+                  <p class="hero-getit"><span>We get it</span><span class="gi-sep"> - </span><span>It’s a big decision</span></p><div class="lfx-promise-group"><p class="hero-promise-title"><strong>Our promise to you:</strong></p><ul class="hero-promise"><li>A one of a kind beautifully crafted ring</li><li>Personal guidance from design to finish</li><li>Lifetime warranty for extra peace of mind</li></ul></div>
                 </div>
               </div>
             </div>
@@ -2383,7 +2383,7 @@ document.addEventListener("pointerdown", function () {
                   <a class="btn btn-primary" id="ringDesignerLink" href="/account?start=design"><img class="lfx-full-design-sketch" src="https://ladfox.com/Images/josh-sketch.jpg" alt="" decoding="async"><span class="lfx-editorial-label">Request a Design</span></a>
                 </div>
 
-        <section class="testimonials" data-lfx-home-reveal aria-label="Client testimonials">
+        <section class="testimonials" aria-label="Client testimonials">
           <h2 class="lfx-happy">100s of happy couples have chosen LADFOX for our personal service &amp; one of a kind designs</h2>
         
           <div class="testimonials-slider" data-testimonials-slider>
@@ -3501,7 +3501,10 @@ html body footer.lfx-footer :is(.scroll-blackout,.lfx-ra) {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (motion.matches) return;
   const targets = [
-    ".home-process .home-section-heading", ".home-process .hp-step", ".home-process .hp-actions",
+    ".lfx-promise-group .hero-promise-title", ".lfx-promise-group .hero-promise > li",
+    ".lfx-moved-actions > a", ".testimonials > :is(h2,.testimonials-slider,.testimonials-controls)",
+    ".home-process .home-section-heading", ".home-process .hp-step > :is(.hp-media,figcaption)",
+    ".home-process .hp-actions > a",
     ".home-personal > div:first-child > :is(p,h2)", ".home-faq .home-section-heading", ".home-faq details",
     ".lfx-design-cta-wrap", ".lfx-former", ".lfx-footer__in > *"
   ];
@@ -3723,6 +3726,18 @@ html body main #our-process .home-process .hp-actions .hp-view-rings:is(:hover,:
   else img.addEventListener("load",afterLoad,{once:true});
 })();
 </script>
+<style id="lfx-card-entrance-only">
+/* Override the still-card rules only for the once-per-visit scroll entrance. */
+@media(prefers-reduced-motion:no-preference) {
+  html body main #our-process.hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink)[data-lfx-home-reveal].lfx-waiting {
+    opacity:0!important; translate:0 10px;
+  }
+  html body main #our-process.hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink)[data-lfx-home-reveal].lfx-arriving {
+    opacity:1!important; translate:0 0;
+    transition:opacity .34s ease-out, translate .34s ease-out!important;
+  }
+}
+</style>
 </body>
 </html>
 
