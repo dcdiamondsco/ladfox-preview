@@ -2358,6 +2358,11 @@
         </aside>
 
 
+        <div class="home-start-actions lfx-moved-actions">
+                  <a class="btn btn-soft" id="ringBrowseLink" href="/ring-gallery.html">View our work</a>
+                  <a class="btn btn-primary" id="ringDesignerLink" href="/account?start=design">Get a design</a>
+                </div>
+
         <section class="testimonials" aria-label="Client testimonials">
           <h2 class="lfx-happy">100s of happy couples have chosen LADFOX for our personal service &amp; one of a kind designs</h2>
         
@@ -2445,10 +2450,6 @@
             <button class="testimonials-dot" type="button" aria-label="Show testimonial 11" data-testimonial-dot></button>
           </div>
         </section>
-        <div class="home-start-actions lfx-moved-actions">
-                  <a class="btn btn-soft" id="ringBrowseLink" href="/ring-gallery.html">View our work</a>
-                  <a class="btn btn-primary" id="ringDesignerLink" href="/account?start=design">Get a design</a>
-                </div>
 
 
         
@@ -3402,7 +3403,7 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink::before{display:none!im
 @media(max-width:720px) and (prefers-reduced-motion:reduce){html body main .hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink).scroll-blackout{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 <script>
-(function(){if(!matchMedia('(max-width:720px)').matches)return;function init(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lfx-mobile-revealed');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.lfx-moved-actions a').forEach(function(a){io.observe(a)})}if(document.readyState==='complete')init();else window.addEventListener('load',init)})();
+(function(){if(!matchMedia('(max-width:720px)').matches)return;function init(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lfx-mobile-revealed');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.lfx-moved-actions a').forEach(function(a){a.classList.add('lfx-mobile-pending');io.observe(a)})}if(document.readyState==='complete')init();else window.addEventListener('load',init)})();
 </script>
 <style>@media(max-width:720px){html body main .hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink).scroll-blackout.lfx-mobile-revealed{opacity:1!important;transform:none!important}}</style>
 <style>
@@ -3415,6 +3416,15 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink{justify-content:center!
 html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video{display:block!important;left:50%!important;right:auto!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;transform:translateX(-50%) scale(.48)!important;transform-origin:center!important}
 html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(-50%) scale(.52)!important}
 @media(max-width:720px){html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(-50%) scale(.52)!important}}
+</style>
+<style>
+@media(max-width:720px){
+  html body main .hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink).lfx-mobile-pending{opacity:0!important;transform:translateY(24px)!important;transition:opacity .7s ease,transform .7s ease!important}
+  html body main .hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink).lfx-mobile-pending.lfx-mobile-revealed{opacity:1!important;transform:translateY(0)!important}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+  html body main .hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink).lfx-mobile-pending{opacity:1!important;transform:none!important;transition:none!important}
+}
 </style>
 </body>
 </html>
