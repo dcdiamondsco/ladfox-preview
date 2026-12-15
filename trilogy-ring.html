@@ -101,7 +101,7 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
     </div>
   </div>
   <form class="info" id="buyForm" novalidate>
-    <p class="price" id="price" aria-live="polite">From &pound;1,999</p>
+    <p class="price" id="price" aria-live="polite">&pound;1,995</p>
     <fieldset><legend>Metal</legend><div class="opts opts--metal">
       <label class="opt"><input type="radio" name="metal" value="18k Yellow Gold" checked /><span>18k Gold</span></label>
       <label class="opt"><input type="radio" name="metal" value="18k White Gold" /><span>18k White Gold</span></label>
@@ -159,7 +159,7 @@ if(new URLSearchParams(location.search).get("checkout")==="cancelled")document.g
 <script>(function(){var mq=matchMedia("(min-width:861px)"),info=document.getElementById("buyForm"),th=document.querySelector(".thumbs"),mo=document.querySelector(".opts--metal");if(!info||!th||!mo)return;function al(){info.style.marginTop="";if(!mq.matches)return;var t=th.getBoundingClientRect(),m=mo.getBoundingClientRect();var d=(t.top+t.height/2)-(m.top+m.height/2);if(d>0)info.style.marginTop=d+"px"}function run(){requestAnimationFrame(function(){requestAnimationFrame(al)})}run();addEventListener("load",run);addEventListener("resize",run);document.fonts&&document.fonts.ready&&document.fonts.ready.then(run)})();</script>
 <script>(function(){var n=document.querySelector(".make-note"),b=document.getElementById("buyBtn"),m=document.getElementById("main-content");if(!n||!b||!m)return;function go(){n.style.transform="";n.style.marginTop="";var br=b.getBoundingClientRect(),nr=n.getBoundingClientRect(),line=m.getBoundingClientRect().bottom,gap=line-br.bottom,off=(gap-nr.height)/2-(nr.top-br.bottom);n.style.transform="translateY("+off+"px)"}function run(){requestAnimationFrame(function(){requestAnimationFrame(go)})}run();addEventListener("load",run);addEventListener("resize",run);document.fonts&&document.fonts.ready&&document.fonts.ready.then(run)})();</script>
 </body></html>
-<style id="trilogy-perfect-ring-match">.gallery .stage img,.gallery .stage img.is-side{object-fit:contain!important}@media(min-width:861px){.gallery .stage{overflow:visible}.gallery .stage img,.gallery .stage img.is-side{transform:translateY(-24%) scale(.76)!important}}@media(max-width:860px){.gallery .stage img,.gallery .stage img.is-side{transform:scale(.92)!important}}</style>
+<style id="trilogy-perfect-ring-match">.gallery .stage img,.gallery .stage img.is-side{object-fit:contain!important}@media(min-width:861px){.gallery .stage{overflow:visible}.gallery .stage img,.gallery .stage img.is-side{transform:scale(.94)!important}}@media(max-width:860px){.gallery .stage img,.gallery .stage img.is-side{transform:scale(.92)!important}}</style>
 <script src="/assets/privacy-controls.js" defer></script>
 <script src="/brand-fixed.js" defer></script>
 <script>
@@ -175,8 +175,8 @@ const clarity={SI1:1,VS2:1.03,VS1:1.06,VVS2:1.09,VVS1:1.12,FL:1.18};
 const colour={D:0,E:-60,F:-120,G:-220};
 const metal={'14k Yellow Gold':-120,'18k Yellow Gold':0,'14k White Gold':-40,'18k White Gold':80,'14k Rose Gold':-40,'18k Rose Gold':80,Platinum:220};
 const chosenMetal=()=>form.querySelector('input[name=metal]:checked').value;
-const price=()=>Math.max(1999,Math.round(1999*mult(parseFloat(size.value))*clarity[document.getElementById('clarity').value]+colour[document.getElementById('colour').value]+metal[chosenMetal()]+45));
-function sync(){const complete=!!size.value;hint.hidden=complete;priceEl.textContent=complete?String.fromCharCode(163)+price().toLocaleString('en-GB'):'From '+String.fromCharCode(163)+'1,999'}
+const price=()=>Math.max(1995,Math.round(1995*mult(parseFloat(size.value))*clarity[document.getElementById('clarity').value]+colour[document.getElementById('colour').value]+metal[chosenMetal()]));
+function sync(){const complete=!!size.value;hint.hidden=complete;priceEl.textContent=complete?String.fromCharCode(163)+price().toLocaleString('en-GB'):String.fromCharCode(163)+'1,995'}
 form.addEventListener('change',sync);document.getElementById('engraving').addEventListener('input',e=>document.getElementById('engCount').textContent=e.target.value.length+' / 20 characters');
 form.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err'),btn=document.getElementById('buyBtn');err.textContent='';if(!size.value||!ring.value){err.textContent='Select a centre stone size and ring size first.';(!size.value?size:ring).focus();return}if(!document.getElementById('terms').checked){err.textContent='Please accept the Terms & Conditions.';document.getElementById('terms').focus();return}
 btn.disabled=true;btn.textContent='Opening secure checkout...';
