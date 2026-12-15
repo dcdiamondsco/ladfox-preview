@@ -3445,6 +3445,13 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,ht
 </style>
 <style id="lfx-home-order-fix">.hero .lfx-moved-actions{order:1!important}.hero .testimonials{order:2!important}</style>
 <script>(function(){var actions=document.querySelector(".hero .lfx-moved-actions"),testimonials=document.querySelector(".hero .testimonials");if(actions&&testimonials)actions.after(testimonials)})();</script>
+<style id="lfx-view-work-black">
+html body main .hero .lfx-moved-actions a#ringBrowseLink { background:#000 !important; color:#fff !important; }
+html body main .hero .lfx-moved-actions a#ringBrowseLink:is(:hover,:focus-visible,.lfx-active) { background:#000 !important; }
+html body main .hero .lfx-moved-actions a#ringBrowseLink :is(.lfx-cta-video,video,img,picture),
+html body main .hero .lfx-moved-actions a#ringBrowseLink::before,
+html body main .hero .lfx-moved-actions a#ringBrowseLink::after { display:none !important; }
+</style>
 </body>
 </html>
 
