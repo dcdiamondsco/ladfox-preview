@@ -2474,13 +2474,13 @@ document.addEventListener("pointerdown", function () {
 
         
 
-        <section class="home-process home-section" data-lfx-home-reveal aria-labelledby="processShowHeading">
+        <section class="home-process home-section" aria-labelledby="processShowHeading">
           <div class="hp-pin">
           <div class="home-section-heading">
             <h2 id="processShowHeading">Our Bespoke Process</h2>
           </div>
           <article class="hp-story">
-            <div class="hp-steps">
+            <div class="hp-steps" data-lfx-scroll-steps>
               <figure class="hp-step"><div class="hp-media hp-media--black"><img src="Images/jamie-sketch-900.webp" alt="Initial design concept for a platinum ring design" loading="lazy" decoding="async" style="aspect-ratio:900/900" /></div><figcaption><span>1</span><strong>Complimentary initial design</strong><em>We turn your ideas into an initial sketch.</em></figcaption></figure>
               <figure class="hp-step"><div class="hp-media hp-media--black"><img src="Images/jamie-cad-ring-900.webp?v=2" alt="CAD design of the platinum ring design, front view" loading="lazy" decoding="async" style="aspect-ratio:900/900" /></div><figcaption><span>2</span><strong>CAD design</strong><em>Presents your design from all angles.</em></figcaption></figure>
               <figure class="hp-step"><div class="hp-media hp-media--black"><img src="Images/jamie-finished-ring-900.webp?v=2" alt="The finished platinum solitaire engagement ring" loading="lazy" decoding="async" style="aspect-ratio:900/900" /></div><figcaption><span>3</span><strong>Final piece</strong><em>Once you approve the design, your ring is created.</em></figcaption><a class="btn btn-primary hp-step-cta" href="/account?start=design">Design yours</a></figure>
@@ -2509,7 +2509,7 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
 (function(){
   var mq=window.matchMedia("(max-width:720px)"),rm=window.matchMedia("(prefers-reduced-motion:reduce)");
   var wrap=document.querySelector(".home-process .hp-steps");
-  if(!wrap)return;
+  if(!wrap || wrap.hasAttribute("data-lfx-scroll-steps"))return;
   var steps=[].slice.call(wrap.querySelectorAll(".hp-step")),n=steps.length,ticking=false;
   if(n<2)return;
   var sh=-1,lastT=0,lastP=0,clampT=0;
@@ -2576,7 +2576,7 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
       </div>
     </section>
 
-    <section class="home-personal home-section" data-lfx-home-reveal aria-labelledby="personalHeading">
+    <section class="home-personal home-section" aria-labelledby="personalHeading">
       <div>
         <p class="home-eyebrow">Our family-run team</p>
         <h2 id="personalHeading">Personal guidance, from the beginning</h2>
@@ -2666,7 +2666,7 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
       </div>
     </section>
 
-    <section class="home-faq home-section" data-lfx-home-reveal aria-labelledby="faqHeading">
+    <section class="home-faq home-section" aria-labelledby="faqHeading">
       <div class="home-section-heading"><h2 id="faqHeading">Before you start</h2></div>
       <details open><summary>Can I arrange a consultation near me?</summary><p>Yes. We offer consultations nationwide, at your home or another place that suits you. Evening and weekend appointments are available. <a href="https://cal.com/ladfox/in-person-ring-consultation?overlayCalendar=true" target="_blank" rel="noopener noreferrer">Book an in-person ring consultation</a>.</p></details>
       <details open><summary>How much does a bespoke ring cost?</summary><p>Every ring is made to order, so the price reflects your choices. The price depends on the stone, the metal and the complexity of the design. We&rsquo;ll provide a quote before you decide to go ahead.</p></details>
@@ -2680,7 +2680,7 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
   </main>
 
   <div class="lfx-design-cta-wrap"><a class="lfx-design-cta" href="/account?start=design">Let&rsquo;s design your ring</a></div><p class="lfx-former" style="font-size:.85rem;color:rgba(255,255,255,.62);text-align:center;margin:64px auto 0;max-width:34rem;padding:0 16px;line-height:1.5">From the team behind DC Diamonds Co. A new name and a fresh look, but still the same family-run business.</p>
-  <footer class="lfx-footer" data-lfx-home-reveal aria-label="Footer"><div class="lfx-footer__in"><p class="lfx-footer__co">&copy; 2026 LADFOX Ltd &middot; Company No. 17071630</p><p>Workshop: Kirby Street, London EC1N 8TS<br>Office: Broad Street, Wokingham RG40 1AS<br>Registered office: 6 High Street, Maidenhead SL6 1QJ</p><p><a href="mailto:hello@ladfox.com">hello@ladfox.com</a> &middot; <a href="tel:+441182111872">+44 118 211 1872</a></p><nav class="lfx-footer__links" aria-label="Legal information"><a href="/terms-and-conditions.html">Terms &amp; Conditions</a><a href="/privacy-policy.html">Privacy</a><a href="/returns-cancellations.html">Returns &amp; cancellations</a><a href="/company-information.html">Company information</a></nav></div></footer>
+  <footer class="lfx-footer" aria-label="Footer"><div class="lfx-footer__in"><p class="lfx-footer__co">&copy; 2026 LADFOX Ltd &middot; Company No. 17071630</p><p>Workshop: Kirby Street, London EC1N 8TS<br>Office: Broad Street, Wokingham RG40 1AS<br>Registered office: 6 High Street, Maidenhead SL6 1QJ</p><p><a href="mailto:hello@ladfox.com">hello@ladfox.com</a> &middot; <a href="tel:+441182111872">+44 118 211 1872</a></p><nav class="lfx-footer__links" aria-label="Legal information"><a href="/terms-and-conditions.html">Terms &amp; Conditions</a><a href="/privacy-policy.html">Privacy</a><a href="/returns-cancellations.html">Returns &amp; cancellations</a><a href="/company-information.html">Company information</a></nav></div></footer>
 
   <a class="quick-message-bubble" id="quickMessageToggle" href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us for friendly, no-pressure guidance">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -3482,11 +3482,13 @@ html body footer.lfx-footer :is(.scroll-blackout,.lfx-ra) {
 }
 @media (prefers-reduced-motion:no-preference) {
   html body main [data-lfx-home-reveal].lfx-waiting,
-  html body footer[data-lfx-home-reveal].lfx-waiting {
+  html body footer [data-lfx-home-reveal].lfx-waiting,
+  html body > [data-lfx-home-reveal].lfx-waiting {
     opacity:0!important; translate:0 10px;
   }
   html body main [data-lfx-home-reveal].lfx-arriving,
-  html body footer[data-lfx-home-reveal].lfx-arriving {
+  html body footer [data-lfx-home-reveal].lfx-arriving,
+  html body > [data-lfx-home-reveal].lfx-arriving {
     transition:opacity .34s ease-out, translate .34s ease-out!important;
     opacity:1!important; translate:0 0;
   }
@@ -3497,6 +3499,12 @@ html body footer.lfx-footer :is(.scroll-blackout,.lfx-ra) {
   if (!("IntersectionObserver" in window)) return;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (motion.matches) return;
+  const targets = [
+    ".home-process .home-section-heading", ".home-process .hp-step",
+    ".home-personal > div:first-child > :is(p,h2)", ".home-faq .home-section-heading", ".home-faq details",
+    ".lfx-design-cta-wrap", ".lfx-former", ".lfx-footer__in > *"
+  ];
+  for (const el of document.querySelectorAll(targets.join(","))) el.setAttribute("data-lfx-home-reveal","");
   const groups = [...document.querySelectorAll("[data-lfx-home-reveal]")];
   function reveal(el, animate) {
     if (!el.classList.contains("lfx-waiting")) return;
@@ -3587,6 +3595,27 @@ html body main .home-personal h2#personalHeading {
     font-size:clamp(34px,3.6vw,50px)!important;
     font-size:min(clamp(34px,3.6vw,50px),5.8cqi)!important;
   }
+}
+</style>
+<style id="lfx-scroll-process-flow">
+@media(max-width:720px) {
+  html body main .home-process .hp-pin,
+  html body main .home-process .hp-pin .home-section-heading {
+    position:static!important; top:auto!important; min-height:0!important; height:auto!important;
+  }
+  html body main .home-process .hp-story .hp-steps[data-lfx-scroll-steps] {
+    display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+    height:auto!important; min-height:0!important; gap:20px!important; overflow:visible!important;
+  }
+  html body main .home-process .hp-steps[data-lfx-scroll-steps] .hp-step {
+    grid-area:auto!important; position:relative!important; top:auto!important;
+    opacity:1; pointer-events:auto!important;
+  }
+  html body main .home-process .hp-steps[data-lfx-scroll-steps] .hp-step-cta,
+  html body main .home-process .hp-story .hp-step-cta.lfx-cta-fixed {
+    position:static!important; opacity:1!important; pointer-events:auto!important;
+  }
+  html body main .home-process .hp-dots { display:none!important; }
 }
 </style>
 </body>
