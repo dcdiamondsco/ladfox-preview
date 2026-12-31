@@ -1,2 +1,1 @@
-# ladfox-preview
-Public visual preview of LADFOX pages; production remains separate.
+Static preview of the LADFOX pull request branch. Not the live site.

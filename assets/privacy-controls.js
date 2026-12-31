@@ -12,9 +12,9 @@
 // whenever a site form (Netlify form or account-auth enquiry) is accepted by the server.
 (() => {
   const LABELS = {
-    enquiry: "AW-18572715513/53DJCMWnn7gdEPnLlJhF",
-    callback: "AW-18572715513/tljbCMunn7gdEPnLlJhF",
-    signup: "AW-18572715513/o60OCM6nn7gdEPnLlJhF"
+    enquiry: "PREVIEW-DISABLED/53DJCMWnn7gdEPnLlJhF",
+    callback: "PREVIEW-DISABLED/tljbCMunn7gdEPnLlJhF",
+    signup: "PREVIEW-DISABLED/o60OCM6nn7gdEPnLlJhF"
   };
   const pickLabel = (kind) => {
     if (kind && LABELS[kind]) return LABELS[kind];
@@ -25,7 +25,7 @@
       const u = new URL(url, window.location.origin);
       if (u.origin !== window.location.origin) return false;
       if (String(method || "GET").toUpperCase() !== "POST") return false;
-      return u.pathname === "/" || u.pathname === "/.netlify/functions/account-auth";
+      return u.pathname === "/ladfox-preview/" || u.pathname === "/ladfox-preview/.netlify/functions/account-auth";
     } catch (e) { return false; }
   };
   window.lfxFireLead = (source, kind) => {
@@ -61,7 +61,7 @@
 /* Google Ads: count a click on any WhatsApp link as a "Contact" conversion (label created 24 Oct 2026). */
 (function () {
   "use strict";
-  const WA_LABEL = "AW-18572715513/Dn_RCMinn7gdEPnLlJhF";
+  const WA_LABEL = "PREVIEW-DISABLED/Dn_RCMinn7gdEPnLlJhF";
   document.addEventListener("click", function (ev) {
     try {
       const a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]') : null;
